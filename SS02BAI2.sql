@@ -1,0 +1,26 @@
+  CREATE DATABASE SS2_BAI2;
+USE SS2_BAI2;
+
+  
+CREATE TABLE CUSTOMERS (
+    CustomerID INT PRIMARY KEY,
+    FullName VARCHAR(100),
+    Email VARCHAR(100),
+    Age INT
+);
+
+-- Sửa dữ liệu bẩn
+UPDATE CUSTOMERS
+SET Email = 'unknown@example.com'
+WHERE Email IS NULL;
+
+UPDATE CUSTOMERS
+SET Age = 0
+WHERE Age < 0;
+
+-- Thêm ràng buộc (vá lỗi)
+ALTER TABLE CUSTOMERS
+ALTER COLUMN Email VARCHAR(100) NOT NULL;
+
+ALTER TABLE CUSTOMERS
+ADD CONSTRAINT CK_Customers_Age CHECK (Age >= 0);
